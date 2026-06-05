@@ -1,0 +1,79 @@
+name: Terraform apply
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "infra/terraform/**"
+      - ".github/workflows/terraform-apply.yml"
+  workflow_dispatch:
+    inputs:
+      env:
+        description: "Target environment"
+        required: true
+        type: choice
+        options: [dev, prod]
+        default: dev
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  apply-dev:
+    name: apply dev
+    if: ${{ github.event_name == 'push' || inputs.env == 'dev' }}
+    runs-on: ubuntu-latest
+    environment: dev
+    defaults:
+      run:
+        working-directory: infra/terraform/envs/dev
+    env:
+      TF_IN_AUTOMATION: "1"
+      TF_VAR_org_id: ${{ secrets.GCP_ORG_ID }}
+      TF_VAR_billing_account: ${{ secrets.GCP_BILLING_ACCOUNT }}
+      TF_VAR_github_owner: ${{ github.repository_owner }}
+      TF_VAR_github_repo: ${{ github.event.repository.name }}
+      TF_VAR_site_suffix: ${{ secrets.FIREBASE_SITE_SUFFIX }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_OIDC_PROVIDER_DEV }}
+          service_account: ${{ secrets.GCP_DEPLOYER_SA_DEV }}
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.7.5
+      - run: terraform init -input=false
+      - run: terraform apply -auto-approve -input=false
+
+  apply-prod:
+    name: apply prod
+    needs: apply-dev
+    # Prod runs only after dev succeeds (auto on push) or via dispatch.
+    if: ${{ (github.event_name == 'push' && needs.apply-dev.result == 'success') || inputs.env == 'prod' }}
+    runs-on: ubuntu-latest
+    # GitHub `environment: prod` provides the manual approval gate.
+    # Configure required reviewers in repo settings → Environments → prod.
+    environment: prod
+    defaults:
+      run:
+        working-directory: infra/terraform/envs/prod
+    env:
+      TF_IN_AUTOMATION: "1"
+      TF_VAR_org_id: ${{ secrets.GCP_ORG_ID }}
+      TF_VAR_billing_account: ${{ secrets.GCP_BILLING_ACCOUNT }}
+      TF_VAR_github_owner: ${{ github.repository_owner }}
+      TF_VAR_github_repo: ${{ github.event.repository.name }}
+      TF_VAR_site_suffix: ${{ secrets.FIREBASE_SITE_SUFFIX_PROD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_OIDC_PROVIDER_PROD }}
+          service_account: ${{ secrets.GCP_DEPLOYER_SA_PROD }}
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.7.5
+      - run: terraform init -input=false
+      - run: terraform apply -auto-approve -input=false
