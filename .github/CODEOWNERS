@@ -1,0 +1,3 @@
+* @appbase/eng
+/infra/   @appbase/eng-infra
+/.github/ @appbase/eng-infra
