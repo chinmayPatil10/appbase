@@ -1,0 +1,10 @@
+# Copy to terraform.tfvars (or pass via -var / TF_VAR_*) before applying.
+# Do NOT commit a real terraform.tfvars — it is gitignored.
+
+project_id      = "appbase-dev"
+region          = "us-central1"
+org_id          = "REPLACE_WITH_GCP_ORG_ID"
+billing_account = "REPLACE_WITH_BILLING_ACCOUNT_ID"
+github_owner    = "appbase"
+github_repo     = "appbase"
+site_suffix     = "REPLACE_WITH_4_CHAR_SUFFIX" # e.g. "a1b2"
