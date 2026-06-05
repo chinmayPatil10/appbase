@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AppBase — Help Center, Changelog & Feedback for multi-tenant teams</title>
+    <meta
+      name="description"
+      content="AppBase is a self-hosted, multi-tenant platform that gives every product its own Help Center, Changelog, and Feedback & Roadmap — with embeddable widgets for Angular, Ionic, and vanilla JS."
+    />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236366f1'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' font-family='system-ui,sans-serif' font-size='34' font-weight='700' fill='white'%3EA%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="#top" aria-label="AppBase home">
+          <span class="brand-mark" aria-hidden="true">A</span>
+          <span class="brand-name">AppBase</span>
+        </a>
+        <nav class="primary-nav" aria-label="Primary">
+          <a href="#modules">Modules</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#roadmap">Roadmap</a>
+          <a class="cta" href="https://github.com/chinmayPatil10/appbase" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container">
+          <p class="eyebrow">Self-hosted · Multi-tenant · Open</p>
+          <h1>One platform for Help Center, Changelog, and Feedback — across every product you ship.</h1>
+          <p class="lede">
+            AppBase is a Featurebase-style developer platform you actually own. Run one stack
+            for every organization and product, manage docs and announcements from a single
+            admin, and drop the widgets straight into your Angular, Ionic, or web apps.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://github.com/chinmayPatil10/appbase" rel="noopener">View on GitHub</a>
+            <a class="btn btn-ghost" href="#modules">See the modules</a>
+          </div>
+          <p class="tiny note">v1 in active development · Public roadmap below</p>
+        </div>
+      </section>
+
+      <section id="modules" class="section">
+        <div class="container">
+          <h2>Three modules. One tenancy model.</h2>
+          <p class="section-lede">
+            Every module is scoped by <code>organizationId</code> and <code>productId</code>,
+            so one AppBase install serves every product in your portfolio without copy-pasting
+            stacks.
+          </p>
+          <div class="grid">
+            <article class="card">
+              <div class="card-icon" aria-hidden="true">📚</div>
+              <h3>Help Center</h3>
+              <p>
+                Markdown articles organized by category and product. Searchable public site
+                per product, plus an embeddable help button widget. Manual translations per
+                article — no auto-translate surprises.
+              </p>
+            </article>
+            <article class="card">
+              <div class="card-icon" aria-hidden="true">📣</div>
+              <h3>Changelog</h3>
+              <p>
+                Publish entries with title, markdown body, tags, and date. Timeline page per
+                product, plus an in-app modal that surfaces the latest unseen release to
+                signed-in users with per-user seen-state in Supabase.
+              </p>
+            </article>
+            <article class="card">
+              <div class="card-icon" aria-hidden="true">💬</div>
+              <h3>Feedback &amp; Roadmap</h3>
+              <p>
+                Public board with upvotes and comments per product. Admins triage items into
+                statuses (planned / in progress / shipped / closed) and roadmap lanes — and
+                sync feedback bidirectionally with GitHub Issues.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="architecture" class="section section-alt">
+        <div class="container">
+          <h2>Stack at a glance</h2>
+          <div class="grid grid-2">
+            <div class="card">
+              <h3>Runtime</h3>
+              <ul class="bullet">
+                <li><strong>Backend:</strong> NestJS API on GCP Cloud Run</li>
+                <li><strong>Auth / data / storage:</strong> Supabase</li>
+                <li><strong>Frontends:</strong> Angular admin &amp; public sites on Firebase Hosting</li>
+                <li><strong>Infra:</strong> 100% Terraform — GCP + Supabase</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Developer surface</h3>
+              <ul class="bullet">
+                <li><strong>SDK core:</strong> framework-agnostic vanilla TypeScript on npm</li>
+                <li><strong>Wrappers:</strong> Angular + Ionic (thin layers, no lock-in)</li>
+                <li><strong>GitHub:</strong> bidirectional Issues sync per linked product</li>
+                <li><strong>MCP server:</strong> tools for content ops, API-key per org</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="roadmap" class="section">
+        <div class="container">
+          <h2>Roadmap</h2>
+          <p class="section-lede">
+            The path from this landing page to a working v1. Tracked as epics in the
+            mono-repo.
+          </p>
+          <ol class="roadmap">
+            <li>
+              <span class="step">01</span>
+              <div>
+                <h3>Repo &amp; landing site</h3>
+                <p>The page you're reading. Deployed from <code>main</code> via GitHub Actions on every push.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step">02</span>
+              <div>
+                <h3>Foundation: Terraform, Supabase, NestJS skeleton</h3>
+                <p>Multi-tenant schema, tenancy middleware on every route, CI/CD pipelines.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step">03</span>
+              <div>
+                <h3>Help Center module — admin + public site + widget</h3>
+                <p>Markdown articles, search, per-product theming, embeddable help button.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step">04</span>
+              <div>
+                <h3>Changelog module — publishing, timeline, in-app modal</h3>
+                <p>Per-user seen-state, Angular/Ionic SDKs, manual translations.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step">05</span>
+              <div>
+                <h3>Feedback &amp; Roadmap module — board, voting, GitHub sync</h3>
+                <p>Public upvotes, comments, status pipeline, webhook receiver for GitHub Issues.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step">06</span>
+              <div>
+                <h3>SDK polish + MCP server</h3>
+                <p>Vanilla TS core on npm, wrappers, MCP tools for content ops via API key per organization.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <span class="brand-mark small" aria-hidden="true">A</span>
+          <span class="brand-name">AppBase</span>
+          <p class="tiny">A self-hosted, multi-tenant platform for Help Center, Changelog, and Feedback.</p>
+        </div>
+        <div>
+          <h4>Project</h4>
+          <ul class="bullet plain">
+            <li><a href="https://github.com/chinmayPatil10/appbase" rel="noopener">GitHub repository</a></li>
+            <li><a href="https://github.com/chinmayPatil10/appbase#roadmap" rel="noopener">Roadmap (README)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Status</h4>
+          <p class="tiny">v1 in active development. This page is the first deliverable.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
